@@ -29,6 +29,36 @@ class EditionService
         );
     }
 
+    /**
+     * The edition with the GTIN, `null` when no edition has it.
+     *
+     * The API answers 404 for unknown GTINs and 400 for GTINs it cannot look up, such as ones with an invalid check digit.
+     */
+    public function findByGtin(string|int $gtin): ?EditionData
+    {
+        try {
+            $edition = $this->client->get("v1/EditionByIsbn/{$gtin}");
+        } catch (RequestException $exception) {
+            if ($this->isUnknownGtin($exception)) {
+                return null;
+            }
+
+            throw $exception;
+        }
+
+        return $this->fromResponse($edition);
+    }
+
+    protected function isUnknownGtin(RequestException $exception): bool
+    {
+        if ($exception->response->notFound()) {
+            return true;
+        }
+
+        return $exception->response->badRequest()
+            && $exception->response->json('detail') === 'editionIdentifiers By Ean';
+    }
+
     public function countryOfManufacture(EditionData $edition): ?string
     {
         $printer = $edition->printer();

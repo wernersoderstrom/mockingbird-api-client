@@ -574,3 +574,16 @@ it('can map contributor roles to Onix codelist values correctly', function () {
     // Author
     expect($edition->contributors->where('role.name', 'Author')->first()->role->onixCodelistValue)->toBe('A01');
 })->group('integration');
+
+it('finds an edition by gtin', function () {
+    $edition = app(EditionService::class)->findByGtin(9789510374665);
+
+    expect($edition->id)->toBe('1ca73850-96c2-4ac3-8b98-44d35c9378d1');
+})->group('integration');
+
+it('returns null for gtins that do not exist', function (int $gtin) {
+    expect(app(EditionService::class)->findByGtin($gtin))->toBeNull();
+})->with([
+    'unknown gtin' => 9789525557213,
+    'invalid check digit' => 9789510111111,
+])->group('integration');
