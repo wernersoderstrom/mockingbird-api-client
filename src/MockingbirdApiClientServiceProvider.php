@@ -4,6 +4,7 @@ namespace Wernersoderstrom\MockingbirdApiClient;
 
 use Spatie\LaravelPackageTools\Package;
 use Spatie\LaravelPackageTools\PackageServiceProvider;
+use Wernersoderstrom\MockingbirdApiClient\Contacts\ContactService;
 use Wernersoderstrom\MockingbirdApiClient\Editions\EditionService;
 
 class MockingbirdApiClientServiceProvider extends PackageServiceProvider
@@ -14,5 +15,6 @@ class MockingbirdApiClientServiceProvider extends PackageServiceProvider
 
         $this->app->singleton(MockingbirdApiClient::class);
         $this->app->singleton(EditionService::class);
+        $this->app->singleton(ContactService::class);
     }
 }

@@ -19,6 +19,7 @@ use Spatie\LaravelData\Attributes\MapInputName;
 use Spatie\LaravelData\Data;
 use Spatie\LaravelData\DataCollection;
 use Spatie\LaravelData\LaravelDataServiceProvider;
+use Wernersoderstrom\MockingbirdApiClient\Contacts\ContactData;
 use Wernersoderstrom\MockingbirdApiClient\Editions\AwardData;
 use Wernersoderstrom\MockingbirdApiClient\Editions\BatteryData;
 use Wernersoderstrom\MockingbirdApiClient\Editions\BindingCodeData;
@@ -86,6 +87,13 @@ $examples = [
         chemistryOnixCodelistValue: '26',
     ),
     StockBalanceData::class => new StockBalanceData(gtin: (int) $edition->gtin, balance: 10),
+    ContactData::class => new ContactData(
+        id: '00000000-0000-0000-0000-000000000000',
+        legacyId: (int) $author?->contactIdLegacy,
+        type: 'Person',
+        firstName: $author?->firstName,
+        lastName: $author?->lastName,
+    ),
 ];
 
 $sections = [

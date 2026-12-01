@@ -4,6 +4,7 @@ use Illuminate\Http\Client\Request;
 use Illuminate\Support\Collection;
 use Illuminate\Support\Facades\Http;
 use Spatie\LaravelData\DataCollection;
+use Wernersoderstrom\MockingbirdApiClient\Contacts\ContactService;
 use Wernersoderstrom\MockingbirdApiClient\Editions\AwardData;
 use Wernersoderstrom\MockingbirdApiClient\Editions\BatteryData;
 use Wernersoderstrom\MockingbirdApiClient\Editions\ContributorData;
@@ -588,3 +589,12 @@ it('returns null for gtins that do not exist', function (int $gtin) {
     'unknown gtin' => 9789525557213,
     'invalid check digit' => 9789510111111,
 ])->group('integration');
+
+it('can fetch a contributor contact', function () {
+    $author = app(EditionService::class)->getByGtin(9789510374665)->contributors->toCollection()->firstWhere('role.name', 'Author');
+
+    $contact = app(ContactService::class)->get($author->contactIdLegacy);
+
+    expect($contact->legacyId)->toBe($author->contactIdLegacy)
+        ->and($contact->isCompany())->toBeFalse();
+})->group('integration');
