@@ -44,3 +44,16 @@ it('maps the text type of non-empty texts', function () {
 
     expect($edition->texts->toCollection()->pluck('typeId')->all())->toBe([1, 8, 2, 19]);
 });
+
+it('removes links without a url', function () {
+    $edition = editionFromFixture([
+        'links' => [
+            ['name' => 'Issuu reading sample', 'isWebsite' => false, 'isBlog' => false],
+            ['name' => 'Facebook', 'url' => '', 'isWebsite' => false, 'isBlog' => false],
+            ['name' => 'Reading sample', 'url' => 'https://example.com/sample.pdf', 'isWebsite' => false, 'isBlog' => false],
+        ],
+    ]);
+
+    expect($edition->links)->toHaveCount(1)
+        ->and($edition->links->first()->name)->toBe('Reading sample');
+});

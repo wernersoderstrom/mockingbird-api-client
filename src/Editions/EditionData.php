@@ -12,6 +12,7 @@ use Spatie\LaravelData\Attributes\WithCast;
 use Spatie\LaravelData\Casts\DateTimeInterfaceCast;
 use Spatie\LaravelData\Data;
 use Spatie\LaravelData\DataCollection;
+use Wernersoderstrom\MockingbirdApiClient\Casts\NonEmptyLinksCast;
 use Wernersoderstrom\MockingbirdApiClient\Casts\NonEmptyTextsCast;
 use Wernersoderstrom\MockingbirdApiClient\Exceptions\UnsupportedBindingCode;
 
@@ -63,7 +64,7 @@ class EditionData extends Data
      * @param  int|null  $estimatedPages  `null` when 0 in Mockingbird
      * @param  int|null  $durationInSeconds  Length of audio products. `null` when 0 in Mockingbird
      * @param  int|null  $characters  Length of e-books in characters. `null` when 0 in Mockingbird
-     * @param  DataCollection<int, LinkData>  $links  E.g. reading samples
+     * @param  DataCollection<int, LinkData>  $links  E.g. reading samples, links without a URL removed
      * @param  Carbon|null  $rightsPeriodStart  Start of the publishing rights period
      * @param  Carbon|null  $activeWebPeriodStart  Start of the period the product is shown in web shops
      * @param  Carbon|null  $activeWebPeriodEnd  End of the period the product is shown in web shops, `null` when open-ended
@@ -208,6 +209,7 @@ class EditionData extends Data
         #[MapInputName('dispositionCode.name')]
         public string $dispositionCode,
 
+        #[WithCast(NonEmptyLinksCast::class)]
         #[DataCollectionOf(LinkData::class)]
         public DataCollection $links,
 
