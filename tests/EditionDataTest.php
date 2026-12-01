@@ -38,3 +38,9 @@ it('maps a missing active web period to null', function () {
     expect($edition->activeWebPeriodStart->format('Y-m-d'))->toBe('2014-08-15');
     expect($edition->activeWebPeriodEnd)->toBeNull();
 });
+
+it('maps the text type of non-empty texts', function () {
+    $edition = editionFromFixture();
+
+    expect($edition->texts->toCollection()->pluck('typeId')->all())->toBe([1, 8, 2, 19]);
+});

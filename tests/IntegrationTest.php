@@ -96,7 +96,8 @@ it('can fetch edition data correctly', function () {
     expect($edition->texts)->toBeInstanceOf(DataCollection::class)
         ->and($edition->texts)->toHaveCount(4)
         ->and($edition->texts->first())->toBeInstanceOf(TextData::class)
-        ->and($edition->texts->first()->text)->toContain('Aseiden vaiettua moni veteraani heräsi öisiin painajaisiinsa.');
+        ->and($edition->texts->first()->text)->toContain('Aseiden vaiettua moni veteraani heräsi öisiin painajaisiinsa.')
+        ->and($edition->texts->first()->typeId)->toBe(1);
 
     expect($projectManager->prioLevel)->toBe('Internal')
         ->and($projectManager->sortOrder)->toBeInt()->toBe(1)
