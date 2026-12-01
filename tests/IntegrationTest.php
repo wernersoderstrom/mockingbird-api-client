@@ -5,11 +5,14 @@ use Illuminate\Support\Collection;
 use Illuminate\Support\Facades\Http;
 use Spatie\LaravelData\DataCollection;
 use Wernersoderstrom\MockingbirdApiClient\Editions\AwardData;
+use Wernersoderstrom\MockingbirdApiClient\Editions\BatteryData;
 use Wernersoderstrom\MockingbirdApiClient\Editions\ContributorData;
 use Wernersoderstrom\MockingbirdApiClient\Editions\ContributorRoleData;
 use Wernersoderstrom\MockingbirdApiClient\Editions\EditionService;
 use Wernersoderstrom\MockingbirdApiClient\Editions\LanguageData;
+use Wernersoderstrom\MockingbirdApiClient\Editions\LinkData;
 use Wernersoderstrom\MockingbirdApiClient\Editions\PriceData;
+use Wernersoderstrom\MockingbirdApiClient\Editions\PrintData;
 use Wernersoderstrom\MockingbirdApiClient\Editions\StockBalanceData;
 use Wernersoderstrom\MockingbirdApiClient\Editions\TextData;
 use Wernersoderstrom\MockingbirdApiClient\MockingbirdApiClient;
@@ -49,14 +52,17 @@ it('can fetch edition data correctly', function () {
         ->and($edition->awards->first()->name)->toBe('Tieto-Finlandia-palkinto');
 
     expect($edition->contributors)->toBeInstanceOf(DataCollection::class)
-        ->and($edition->contributors)->toHaveCount(5)
-        ->and($edition->contributors->first())->toBeInstanceOf(ContributorData::class)
-        ->and($edition->contributors->first()->firstName)->toBe('Anssi')
-        ->and($edition->contributors->first()->lastName)->toBe('Mäkinen')
-        ->and($edition->contributors->first()->fullName)->toBe('Anssi Mäkinen')
-        ->and($edition->contributors->first()->role)->toBeInstanceOf(ContributorRoleData::class)
-        ->and($edition->contributors->first()->role->name)->toBe('Project Manager')
-        ->and($edition->contributors->first()->role->id)->toBeInt()->toBe(326);
+        ->and($edition->contributors)->toHaveCount(5);
+
+    $projectManager = $edition->contributors->toCollection()->firstWhere('role.name', 'Project Manager');
+
+    expect($projectManager)->toBeInstanceOf(ContributorData::class)
+        ->and($projectManager->firstName)->toBe('Anssi')
+        ->and($projectManager->lastName)->toBe('Mäkinen')
+        ->and($projectManager->fullName)->toBe('Anssi Mäkinen')
+        ->and($projectManager->role)->toBeInstanceOf(ContributorRoleData::class)
+        ->and($projectManager->role->name)->toBe('Project Manager')
+        ->and($projectManager->role->id)->toBeInt()->toBe(326);
 
     expect($edition->languages)->toBeInstanceOf(DataCollection::class)
         ->and($edition->languages)->toHaveCount(1)
@@ -92,6 +98,223 @@ it('can fetch edition data correctly', function () {
         ->and($edition->texts->first())->toBeInstanceOf(TextData::class)
         ->and($edition->texts->first()->text)->toContain('Aseiden vaiettua moni veteraani heräsi öisiin painajaisiinsa.');
 
+    expect($projectManager->prioLevel)->toBe('Internal')
+        ->and($projectManager->sortOrder)->toBeInt()->toBe(1)
+        ->and($edition->contributors->toCollection()->firstWhere('role.name', 'Author')->prioLevel)->toBe('Primary')
+        ->and($edition->contributors->toCollection()->firstWhere('role.name', 'Author')->sortOrder)->toBe(0);
+
+    expect($edition->libraryCode->id)->toBe('92.73');
+    expect($edition->libraryCode->prefixId)->toBeNull();
+
+    expect($edition->links)->toBeInstanceOf(DataCollection::class)
+        ->and($edition->links)->toHaveCount(2)
+        ->and($edition->links->first())->toBeInstanceOf(LinkData::class)
+        ->and($edition->links->first()->name)->toBe('Reading sample')
+        ->and($edition->links->first()->url)->toStartWith('https://')
+        ->and($edition->links->first()->isWebsite)->toBeFalse()
+        ->and($edition->links->first()->isBlog)->toBeFalse();
+
+    expect($edition->webKeywords)->toContain('traumat', 'Tieto-Finlandia-palkinto');
+
+    expect($edition->estimatedPages)->toBeNull();
+    expect($edition->durationInSeconds)->toBeNull();
+    expect($edition->characters)->toBeNull();
+
+    expect($edition->rightsPeriodStart->format('Y-m-d'))->toBe('2010-06-21');
+    expect($edition->rightsPeriodEnd)->toBeNull();
+
+})->group('integration');
+
+it('can fetch ebook version and audio file correctly', function () {
+    $editionService = app(EditionService::class);
+
+    // ePub 2
+    $edition = $editionService->getByGtin(9789510383575);
+    expect($edition->print->ebookVersion)->toBe('2.0');
+    expect($edition->print->ebookHasAudioFile)->toBeFalse();
+
+    // ePub 3 with audio
+    $edition = $editionService->getByGtin(9789510504147);
+    expect($edition->print->ebookVersion)->toBe('3.0');
+    expect($edition->print->ebookHasAudioFile)->toBeTrue();
+
+    // Printed book
+    $edition = $editionService->get('1ca73850-96c2-4ac3-8b98-44d35c9378d1');
+    expect($edition->print->ebookVersion)->toBeNull();
+    expect($edition->print->ebookHasAudioFile)->toBeFalse();
+})->group('integration');
+
+it('can fetch print technical data correctly', function () {
+    $print = app(EditionService::class)->getByGtin(9789520405786)->print;
+
+    expect($print)->toBeInstanceOf(PrintData::class);
+    expect($print->printNumber)->toBe(1);
+
+    expect($print->interior->toArray())->toBe([
+        'paperName' => 'HOLBFSC',
+        'paperType' => null,
+        'paperWeight' => '70',
+        'paperWeightCustomValue' => null,
+        'paperBulk' => 'Other',
+        'paperBulkCustomValue' => 1.8,
+        'printing' => '1+1',
+        'colors' => null,
+        'trimmedFormatWidth' => 135,
+        'trimmedFormatHeight' => 215,
+    ]);
+
+    expect($print->case->material)->toBe('GEL-LS-191 black')
+        ->and($print->case->foil)->toBe('Kurz Luxor 220 gold')
+        ->and($print->case->hasBlindEmbossing)->toBeFalse()
+        ->and($print->case->foilPlacement)->toBeNull();
+
+    expect($print->printedCase->paperType)->toBe('Other')
+        ->and($print->printedCase->paperName)->toBe('GEL')
+        ->and($print->printedCase->paperWeight)->toBe(115);
+
+    expect($print->dustJacket->toArray())->toBe([
+        'material' => null,
+        'paperType' => 'Other',
+        'paperName' => 'ARTG130',
+        'paperWeight' => 130,
+        'printing' => '5+0',
+        'colors' => null,
+        'lamination' => 'Matt lamination',
+        'foil' => 'Yes',
+        'foilPlacement' => null,
+        'hasBlindEmbossing' => false,
+        'hasDispersionVarnish' => false,
+        'hasReliefSpotVarnish' => false,
+        'hasUvSpotVarnishGlossy' => false,
+        'hasUvSpotVarnishMatt' => false,
+    ]);
+
+    expect($print->softCover->paperType)->toBeNull()
+        ->and($print->softCover->paperWeight)->toBeNull()
+        ->and($print->softCover->hasUvSpotVarnishMatt)->toBeFalse();
+
+    expect($print->endpapers->paperWeight)->toBe(115)
+        ->and($print->endpapers->colors)->toBe('4+0')
+        ->and($print->endpapers->isSelfEnded)->toBeFalse();
+
+    expect($print->imageSheet)->toBeNull();
+
+    expect($print->bookbinding->boardThickness)->toBe('2.0')
+        ->and($print->bookbinding->headband)->toBe('black')
+        ->and($print->bookbinding->ribbonMarker)->toBeNull()
+        ->and($print->bookbinding->spineType)->toBe('Rounded')
+        ->and($print->bookbinding->spineWidth)->toBe(21)
+        ->and($print->bookbinding->comment)->toBe('Kannen mittapiirros Saara S/Sanna U  5.11.18');
+})->group('integration');
+
+it('can fetch print image sheet, endpapers and binding correctly', function () {
+    $print = app(EditionService::class)->getByGtin(9789510439203)->print;
+
+    expect($print->imageSheet->toArray())->toBe([
+        'paperName' => 'G-Print',
+        'paperType' => 'Wood-free coated',
+        'paperWeight' => 115,
+        'printing' => '4+4',
+        'pages' => 16,
+    ]);
+
+    expect($print->endpapers->paperType)->toBe('Wood-free book paper')
+        ->and($print->endpapers->printing)->toBe('0+0');
+
+    expect($print->interior->paperType)->toBe('Wood-containing (text)');
+    expect($print->case->foilPlacement)->toBe('Spine');
+    expect($print->bookbinding->binding)->toBe('Glued binding');
+})->group('integration');
+
+it('can fetch battery correctly', function () {
+    $editionService = app(EditionService::class);
+
+    // Product with batteries
+    $edition = $editionService->getByGtin(9789520483913);
+    expect($edition->battery)->toBeInstanceOf(BatteryData::class)
+        ->and($edition->battery->description)->toBe('3 batteries included (AG10 x 3 button cell batteries (1.5V x 3 = 4.5V)')
+        ->and($edition->battery->chemistry)->toBe('Zinc-Manganese dioxide')
+        ->and($edition->battery->chemistryOnixCodelistValue)->toBe('26');
+
+    // Product without batteries
+    $edition = $editionService->get('1ca73850-96c2-4ac3-8b98-44d35c9378d1');
+    expect($edition->battery)->toBeNull();
+})->group('integration');
+
+it('can fetch marketing series correctly', function () {
+    $editionService = app(EditionService::class);
+
+    $edition = $editionService->getByGtin(9789510400432);
+    expect($edition->marketingSerie)->toBe('Bon-pokkarit');
+
+    // Empty marketing series is mapped to null
+    $edition = $editionService->getByGtin(9789520409432);
+    expect($edition->marketingSerie)->toBeNull();
+})->group('integration');
+
+it('can fetch pocket book price group correctly', function () {
+    $editionService = app(EditionService::class);
+
+    // Pocket book with price group
+    $edition = $editionService->getByGtin(9789510499887);
+    expect($edition->pocketBookPriceGroup)->toBe('G');
+
+    // Not a pocket book
+    $edition = $editionService->getByGtin(9789520444884);
+    expect($edition->pocketBookPriceGroup)->toBeNull();
+})->group('integration');
+
+it('can fetch target groups correctly', function () {
+    $editionService = app(EditionService::class);
+
+    // Work with two target groups
+    $edition = $editionService->getByGtin(9789510501474);
+    expect($edition->targetGroups)->toBe(['Kirjallisuuden arvostajat', 'Tapalukijat']);
+
+    // Work without communication plan
+    $edition = $editionService->get('1ca73850-96c2-4ac3-8b98-44d35c9378d1');
+    expect($edition->targetGroups)->toBe([]);
+})->group('integration');
+
+it('can fetch first published year correctly', function () {
+    $editionService = app(EditionService::class);
+
+    // Translation first published in 1942
+    $edition = $editionService->getByGtin(9789510379868);
+    expect($edition->firstPublishedYear)->toBe(1942);
+
+    // Work without first published year
+    $edition = $editionService->get('1ca73850-96c2-4ac3-8b98-44d35c9378d1');
+    expect($edition->firstPublishedYear)->toBeNull();
+})->group('integration');
+
+it('can fetch media lengths, rights period and library code correctly', function () {
+    // Hardback
+    $edition = app(EditionService::class)->get('0e859925-ed9e-4fa8-930e-de5e436858d2');
+    expect($edition->pages)->toBe(208);
+    expect($edition->estimatedPages)->toBe(200);
+    expect($edition->rightsPeriodStart->format('Y-m-d'))->toBe('2022-09-27');
+    expect($edition->rightsPeriodEnd->format('Y-m-d'))->toBe('2029-09-27');
+
+    // Audiobook
+    $edition = app(EditionService::class)->get('d751a8f4-0516-473b-ad3d-164bbf330606');
+    expect($edition->durationInSeconds)->toBe(18702);
+
+    // E-book
+    $edition = app(EditionService::class)->get('3752e651-a803-4acc-aa8e-2686e2018089');
+    expect($edition->characters)->toBe(282133);
+
+    // Library code with prefix, without rights period
+    $edition = app(EditionService::class)->get('c0e789e5-eb5f-4834-9e17-83a30d9bdadc');
+    expect($edition->libraryCode->id)->toBe('87.3');
+    expect($edition->libraryCode->prefixId)->toBe('L');
+    expect($edition->rightsPeriodStart)->toBeNull();
+    expect($edition->rightsPeriodEnd)->toBeNull();
+
+    // Library code with prefix only
+    $edition = app(EditionService::class)->get('0b344192-7142-4094-aeed-635465443872');
+    expect($edition->libraryCode->id)->toBeNull();
+    expect($edition->libraryCode->prefixId)->toBe('N');
 })->group('integration');
 
 it('can fetch prices correctly', function () {
@@ -151,8 +374,7 @@ it('can generate internal title for ebooks with audio correctly', function (stri
     $edition = app(EditionService::class)->get($editionId);
     expect($edition->internalTitle)->toBe($expectedInternalTitle);
 })->with('internal titles for ebooks with audio')
-    ->group('integration')
-    ->skip('Waiting for ebookHasAudioFile in the Mockingbird API response');
+    ->group('integration');
 
 it('can update stock balances correctly', function () {
     Http::fake([

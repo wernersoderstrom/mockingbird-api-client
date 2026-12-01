@@ -4,7 +4,7 @@
  * Generates the data object reference in README.md from the DTO classes.
  *
  * Descriptions come from docblocks, API field names from #[MapInputName] and
- * example values from tests/Fixtures/edition.json run through EditionData.
+ * example values from tests/Fixtures/edition.json (and work.json, print.json) run through EditionData.
  *
  * Usage: composer docs
  */
@@ -20,14 +20,23 @@ use Spatie\LaravelData\Data;
 use Spatie\LaravelData\DataCollection;
 use Spatie\LaravelData\LaravelDataServiceProvider;
 use Wernersoderstrom\MockingbirdApiClient\Editions\AwardData;
+use Wernersoderstrom\MockingbirdApiClient\Editions\BatteryData;
 use Wernersoderstrom\MockingbirdApiClient\Editions\BindingCodeData;
+use Wernersoderstrom\MockingbirdApiClient\Editions\BookbindingData;
 use Wernersoderstrom\MockingbirdApiClient\Editions\ContributorData;
 use Wernersoderstrom\MockingbirdApiClient\Editions\ContributorRoleData;
 use Wernersoderstrom\MockingbirdApiClient\Editions\CostCenterData;
+use Wernersoderstrom\MockingbirdApiClient\Editions\CoverData;
 use Wernersoderstrom\MockingbirdApiClient\Editions\EditionData;
+use Wernersoderstrom\MockingbirdApiClient\Editions\EndpapersData;
+use Wernersoderstrom\MockingbirdApiClient\Editions\ImageSheetData;
+use Wernersoderstrom\MockingbirdApiClient\Editions\InteriorData;
 use Wernersoderstrom\MockingbirdApiClient\Editions\LanguageData;
+use Wernersoderstrom\MockingbirdApiClient\Editions\LibraryCodeData;
+use Wernersoderstrom\MockingbirdApiClient\Editions\LinkData;
 use Wernersoderstrom\MockingbirdApiClient\Editions\MainGroupData;
 use Wernersoderstrom\MockingbirdApiClient\Editions\PriceData;
+use Wernersoderstrom\MockingbirdApiClient\Editions\PrintData;
 use Wernersoderstrom\MockingbirdApiClient\Editions\SeasonData;
 use Wernersoderstrom\MockingbirdApiClient\Editions\StockBalanceData;
 use Wernersoderstrom\MockingbirdApiClient\Editions\SubGroupData;
@@ -43,6 +52,7 @@ $fixtures = __DIR__.'/../tests/Fixtures';
 $edition = EditionData::from([
     ...json_decode((string) file_get_contents("{$fixtures}/edition.json"), true),
     'work' => json_decode((string) file_get_contents("{$fixtures}/work.json"), true),
+    'print' => json_decode((string) file_get_contents("{$fixtures}/print.json"), true),
 ]);
 
 // The author is used as the example contributor, so staff names stay out of the docs
@@ -62,6 +72,19 @@ $examples = [
     SubGroupData::class => $edition->subGroup,
     AwardData::class => $edition->awards->toCollection()->first(),
     TextData::class => $edition->texts->toCollection()->first(),
+    LinkData::class => $edition->links->toCollection()->first(),
+    LibraryCodeData::class => $edition->libraryCode,
+    PrintData::class => $edition->print,
+    InteriorData::class => $edition->print?->interior,
+    CoverData::class => $edition->print?->dustJacket,
+    EndpapersData::class => $edition->print?->endpapers,
+    ImageSheetData::class => $edition->print?->imageSheet,
+    BookbindingData::class => $edition->print?->bookbinding,
+    BatteryData::class => new BatteryData(
+        description: '3 batteries included (AG10 x 3 button cell batteries (1.5V x 3 = 4.5V)',
+        chemistry: 'Zinc-Manganese dioxide',
+        chemistryOnixCodelistValue: '26',
+    ),
     StockBalanceData::class => new StockBalanceData(gtin: (int) $edition->gtin, balance: 10),
 ];
 

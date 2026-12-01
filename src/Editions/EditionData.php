@@ -34,11 +34,24 @@ class EditionData extends Data
     public ?string $imprint;
 
     /**
+     * Target groups from the work's communication plan, e.g. `Tapalukijat`
+     *
+     * @var array<int, string>
+     */
+    #[Computed]
+    public array $targetGroups;
+
+    /** Year the work was first published, e.g. the original of a translation. From the work's `firstPublishedYear` */
+    #[Computed]
+    public ?int $firstPublishedYear;
+
+    /**
      * @param  string  $id  Mockingbird product ID
      * @param  int|null  $gtin  EAN-13 / ISBN-13
      * @param  DataCollection<int, ContributorData>  $contributors
      * @param  DataCollection<int, AwardData>  $awards
      * @param  array<int, string>  $keywords
+     * @param  array<int, string>  $webKeywords  Keywords for web shops
      * @param  array<int, string>  $bookTypes
      * @param  float|null  $depth  `null` when 0 in Mockingbird
      * @param  float|null  $height  `null` when 0 in Mockingbird
@@ -47,9 +60,21 @@ class EditionData extends Data
      * @param  DataCollection<int, LanguageData>  $languages
      * @param  DataCollection<int, LanguageData>  $originalLanguages
      * @param  int|null  $pages  `null` when 0 in Mockingbird
+     * @param  int|null  $estimatedPages  `null` when 0 in Mockingbird
+     * @param  int|null  $durationInSeconds  Length of audio products. `null` when 0 in Mockingbird
+     * @param  int|null  $characters  Length of e-books in characters. `null` when 0 in Mockingbird
+     * @param  DataCollection<int, LinkData>  $links  E.g. reading samples
+     * @param  Carbon|null  $rightsPeriodStart  Start of the publishing rights period
+     * @param  Carbon|null  $activeWebPeriodStart  Start of the period the product is shown in web shops
+     * @param  Carbon|null  $activeWebPeriodEnd  End of the period the product is shown in web shops, `null` when open-ended
+     * @param  Carbon|null  $rightsPeriodEnd  End of the publishing rights period, `null` when open-ended
      * @param  DataCollection<int, PriceData>  $prices
      * @param  float  $vatRate  VAT as a fraction, e.g. 0.135 for 13.5 %
      * @param  DataCollection<int, TextData>  $texts  Marketing texts as HTML, empty texts removed
+     * @param  PrintData|null  $print  Current print from `v2/EditionByIsbn/{gtin}/Print`. `null` when the edition has no prints
+     * @param  BatteryData|null  $battery  `null` when the product has no batteries
+     * @param  string|null  $marketingSerie  `null` when empty in Mockingbird
+     * @param  string|null  $pocketBookPriceGroup  Price group of pocket books, e.g. `G`
      * @param  string|null  $internalTitle  Title shortened so that it and the format suffix (e.g. `kirja`, `e-kirja`) fit in 50 characters
      */
     public function __construct(
@@ -86,6 +111,8 @@ class EditionData extends Data
         #[MapInputName('serie.name')]
         public ?string $serie,
 
+        public ?string $marketingSerie,
+
         public ?CostCenterData $costCenter,
 
         public ?SeasonData $season,
@@ -98,6 +125,8 @@ class EditionData extends Data
 
         public array $keywords,
         public array $bookTypes,
+
+        public ?LibraryCodeData $libraryCode,
 
         public ?MainGroupData $mainGroup,
 
@@ -125,14 +154,42 @@ class EditionData extends Data
         #[MapInputName('pages')]
         public ?int $pages,
 
+        #[MapInputName('mediaLength.estimatedPages')]
+        public ?int $estimatedPages,
+
+        #[MapInputName('mediaLength.durationInSeconds')]
+        public ?int $durationInSeconds,
+
+        #[MapInputName('mediaLength.characters')]
+        public ?int $characters,
+
         #[DataCollectionOf(PriceData::class)]
         public DataCollection $prices,
+
+        #[MapInputName('priceGroupPocket.name')]
+        public ?string $pocketBookPriceGroup,
 
         #[MapInputName('prohibitTextAndDataMining')]
         public bool $textAndDataMiningProhibited,
 
         #[WithCast(DateTimeInterfaceCast::class, format: 'Y-m-d\TH:i:s')]
         public ?Carbon $publishingDate,
+
+        #[MapInputName('rightsPeriod.start')]
+        #[WithCast(DateTimeInterfaceCast::class, format: 'Y-m-d\TH:i:s')]
+        public ?Carbon $rightsPeriodStart,
+
+        #[MapInputName('rightsPeriod.end')]
+        #[WithCast(DateTimeInterfaceCast::class, format: 'Y-m-d\TH:i:s')]
+        public ?Carbon $rightsPeriodEnd,
+
+        #[MapInputName('activeWebPeriod.startDate')]
+        #[WithCast(DateTimeInterfaceCast::class, format: 'Y-m-d\TH:i:s')]
+        public ?Carbon $activeWebPeriodStart,
+
+        #[MapInputName('activeWebPeriod.endDate')]
+        #[WithCast(DateTimeInterfaceCast::class, format: 'Y-m-d\TH:i:s')]
+        public ?Carbon $activeWebPeriodEnd,
 
         public ?int $stockBalance,
 
@@ -151,6 +208,15 @@ class EditionData extends Data
         #[MapInputName('dispositionCode.name')]
         public string $dispositionCode,
 
+        #[DataCollectionOf(LinkData::class)]
+        public DataCollection $links,
+
+        public ?BatteryData $battery,
+
+        public ?PrintData $print,
+
+        public array $webKeywords,
+
         #[Hidden]
         public WorkData $work,
 
@@ -162,6 +228,9 @@ class EditionData extends Data
         $this->internalTitle = $this->resolveInternalTitle();
         $this->isTranslated = $this->resolveIsTranslated();
         $this->pages = $this->pages === 0 ? null : $this->pages;
+        $this->estimatedPages = $this->estimatedPages === 0 ? null : $this->estimatedPages;
+        $this->durationInSeconds = $this->durationInSeconds === 0 ? null : $this->durationInSeconds;
+        $this->characters = $this->characters === 0 ? null : $this->characters;
 
         $this->isMainEdition = $this->id === $this->work->mainEditionProductId;
         $this->isWebEdition = $this->id === $this->work->webEditionProductId;
@@ -173,6 +242,13 @@ class EditionData extends Data
         $this->width = $this->width === 0.0 ? null : $this->width;
 
         $this->imprint = $this->resolveImprint();
+
+        $this->marketingSerie = $this->marketingSerie === '' ? null : $this->marketingSerie;
+
+        /** @var array<int, string> $targetGroups */
+        $targetGroups = $this->work->targetGroups;
+        $this->targetGroups = $targetGroups;
+        $this->firstPublishedYear = $this->work->firstPublishedYear;
     }
 
     private function resolveInternalTitle(): string
@@ -212,10 +288,9 @@ class EditionData extends Data
 
         $format = $bindingCodeMapping[$this->bindingCode->name];
 
-        /*
-        if (isset($this->product->activePrint->ebookHasAudioFile) && $this->product->activePrint->ebookHasAudioFile === true) {
+        if ($this->print?->ebookHasAudioFile === true) {
             $format = 'eä-kirja';
-        }*/
+        }
 
         // Space reserved for format + one space
         $spaceForFormat = mb_strlen($format) + 1;

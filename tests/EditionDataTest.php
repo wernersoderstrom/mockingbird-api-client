@@ -1,0 +1,40 @@
+<?php
+
+use Wernersoderstrom\MockingbirdApiClient\Editions\EditionData;
+
+function editionFromFixture(array $overrides = []): EditionData
+{
+    $fixtures = __DIR__.'/Fixtures';
+
+    return EditionData::from([
+        ...json_decode((string) file_get_contents("{$fixtures}/edition.json"), true),
+        'work' => json_decode((string) file_get_contents("{$fixtures}/work.json"), true),
+        'print' => json_decode((string) file_get_contents("{$fixtures}/print.json"), true),
+        ...$overrides,
+    ]);
+}
+
+it('maps the active web period', function () {
+    // Not yet returned by the external API, shape taken from the internal work API
+    $edition = editionFromFixture([
+        'activeWebPeriod' => [
+            'startDate' => '2014-08-15T00:00:00',
+            'endDate' => '2030-12-31T00:00:00',
+        ],
+    ]);
+
+    expect($edition->activeWebPeriodStart->format('Y-m-d'))->toBe('2014-08-15');
+    expect($edition->activeWebPeriodEnd->format('Y-m-d'))->toBe('2030-12-31');
+});
+
+it('maps a missing active web period to null', function () {
+    $edition = editionFromFixture();
+
+    expect($edition->activeWebPeriodStart)->toBeNull();
+    expect($edition->activeWebPeriodEnd)->toBeNull();
+
+    $edition = editionFromFixture(['activeWebPeriod' => ['startDate' => '2014-08-15T00:00:00']]);
+
+    expect($edition->activeWebPeriodStart->format('Y-m-d'))->toBe('2014-08-15');
+    expect($edition->activeWebPeriodEnd)->toBeNull();
+});
