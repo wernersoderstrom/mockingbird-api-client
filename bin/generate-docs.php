@@ -29,6 +29,7 @@ use Wernersoderstrom\MockingbirdApiClient\Editions\ContributorRoleData;
 use Wernersoderstrom\MockingbirdApiClient\Editions\CostCenterData;
 use Wernersoderstrom\MockingbirdApiClient\Editions\CoverData;
 use Wernersoderstrom\MockingbirdApiClient\Editions\EditionData;
+use Wernersoderstrom\MockingbirdApiClient\Editions\EditionSummaryData;
 use Wernersoderstrom\MockingbirdApiClient\Editions\EndpapersData;
 use Wernersoderstrom\MockingbirdApiClient\Editions\ImageSheetData;
 use Wernersoderstrom\MockingbirdApiClient\Editions\InteriorData;
@@ -87,6 +88,13 @@ $examples = [
         chemistryOnixCodelistValue: '26',
     ),
     StockBalanceData::class => new StockBalanceData(gtin: (int) $edition->gtin, balance: 10),
+    EditionSummaryData::class => new EditionSummaryData(
+        id: $edition->id,
+        legacyId: $edition->legacyId,
+        gtin: $edition->gtin,
+        title: $edition->title,
+        publishingHouse: $edition->publishingHouse,
+    ),
     ContactData::class => new ContactData(
         id: '00000000-0000-0000-0000-000000000000',
         legacyId: (int) $author?->contactIdLegacy,

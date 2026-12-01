@@ -4,6 +4,7 @@ namespace Wernersoderstrom\MockingbirdApiClient\Editions;
 
 use Illuminate\Http\Client\RequestException;
 use Illuminate\Support\Arr;
+use Illuminate\Support\LazyCollection;
 use League\ISO3166\ISO3166;
 use OutOfBoundsException;
 use Wernersoderstrom\MockingbirdApiClient\Exceptions\UnsupportedCountry;
@@ -27,6 +28,29 @@ class EditionService
         return $this->fromResponse(
             $this->client->get("v1/EditionByIsbn/{$gtin}")
         );
+    }
+
+    /**
+     * All editions, including cancelled ones, fetched a page at a time.
+     *
+     * @return LazyCollection<int, EditionSummaryData>
+     */
+    public function all(int $perPage = 500): LazyCollection
+    {
+        return LazyCollection::make(function () use ($perPage) {
+            $page = 1;
+
+            do {
+                /** @var array{total: int, items: list<array<string, mixed>>} $response */
+                $response = $this->client->get('v1/Edition', ['limit' => $perPage, 'page' => $page]);
+
+                foreach ($response['items'] as $edition) {
+                    yield EditionSummaryData::from($edition);
+                }
+
+                $page++;
+            } while ($response['items'] !== [] && ($page - 1) * $perPage < $response['total']);
+        });
     }
 
     /**
