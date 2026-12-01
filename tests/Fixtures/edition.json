@@ -38,7 +38,11 @@
             "role": {
                 "name": "Project Manager",
                 "id": "326"
-            }
+            },
+            "prioLevel": {
+                "name": "Internal"
+            },
+            "sortOrder": 1
         },
         {
             "contactIdLegacy": 55001,
@@ -48,7 +52,11 @@
             "role": {
                 "name": "Author",
                 "id": "304"
-            }
+            },
+            "prioLevel": {
+                "name": "Primary"
+            },
+            "sortOrder": 0
         },
         {
             "contactIdLegacy": 58381,
@@ -58,7 +66,11 @@
             "role": {
                 "name": "Designer, cover",
                 "id": "337"
-            }
+            },
+            "prioLevel": {
+                "name": "Secondary"
+            },
+            "sortOrder": 4
         },
         {
             "contactIdLegacy": 59668,
@@ -68,7 +80,11 @@
             "role": {
                 "name": "Production Planner",
                 "id": "325"
-            }
+            },
+            "prioLevel": {
+                "name": "Internal"
+            },
+            "sortOrder": 2
         },
         {
             "contactIdLegacy": 59694,
@@ -77,7 +93,11 @@
             "role": {
                 "name": "Printer",
                 "id": "336"
-            }
+            },
+            "prioLevel": {
+                "name": "Internal"
+            },
+            "sortOrder": 3
         }
     ],
     "costCenter": {
@@ -387,5 +407,41 @@
     "timePeriods": [],
     "title": "Murtuneet mielet",
     "vat": 0.1350,
-    "workIdLegacy": 244939
+    "workIdLegacy": 244939,
+    "libraryCode": {
+        "id": "92.73"
+    },
+    "links": [
+        {
+            "name": "Reading sample",
+            "url": "https://elvis.bonnierbooks.fi/file/Et49NFxAK5fBQlOu9UArfI/*/9789510374665_lukun.pdf?authcred=Z3Vlc3Q6Z3Vlc3Q=",
+            "isWebsite": false,
+            "isBlog": false
+        },
+        {
+            "name": "Issuu reading sample",
+            "url": "https://issuu.com/kirja/docs/9789510374665-murtuneet-mielet",
+            "isWebsite": false,
+            "isBlog": false
+        }
+    ],
+    "mediaLength": {
+        "pages": 475
+    },
+    "rightsPeriod": {
+        "start": "2010-06-21T00:00:00"
+    },
+    "webKeywords": [
+        "traumat",
+        "Tieto-Finlandia-palkinto",
+        "ENNAKKOTIETO",
+        "sotahistoria",
+        "mielenterveys",
+        "sotilaat",
+        "jatkosota",
+        "talvisota",
+        "sodat",
+        "kokemukset",
+        "mielenterveyshäiriöt"
+    ]
 }

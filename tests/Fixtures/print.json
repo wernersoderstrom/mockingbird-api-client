@@ -1,0 +1,89 @@
+{
+    "bookbinding": {
+        "headband": "160036 (Tumman sinivalkoinen)"
+    },
+    "covers": {
+        "case": {
+            "hasBlindEmbossing": false,
+            "hasDispersionVarnish": false,
+            "hasReliefSpotVarnish": false,
+            "hasUvSpotVarnishGlossy": false,
+            "hasUvSpotVarnishMatt": false,
+            "material": "GX-156-LS (Harmaan sininen) + folio 932 (Harmaa)"
+        },
+        "dustJacket": {
+            "foil": "Kurz Luxor 428",
+            "hasBlindEmbossing": false,
+            "hasDispersionVarnish": false,
+            "hasReliefSpotVarnish": false,
+            "hasUvSpotVarnishGlossy": false,
+            "hasUvSpotVarnishMatt": false,
+            "lamination": {
+                "name": "Matt lamination"
+            },
+            "paper": {
+                "customName": "COAGLO130",
+                "name": "Other"
+            },
+            "paperWeight": "0",
+            "printing": {
+                "name": "4+0"
+            }
+        },
+        "printedCase": {
+            "hasBlindEmbossing": false,
+            "hasDispersionVarnish": false,
+            "hasReliefSpotVarnish": false,
+            "hasUvSpotVarnishGlossy": false,
+            "hasUvSpotVarnishMatt": false,
+            "paperWeight": "0"
+        },
+        "softCover": {
+            "hasBlindEmbossing": false,
+            "hasDispersionVarnish": false,
+            "hasReliefSpotVarnish": false,
+            "hasUvSpotVarnishGlossy": false,
+            "hasUvSpotVarnishMatt": false
+        }
+    },
+    "ebook": {
+        "hasAudioFile": false
+    },
+    "editionId": "1ca73850-96c2-4ac3-8b98-44d35c9378d1",
+    "endpapers": {
+        "colors": "0+0",
+        "isSelfEnded": false,
+        "weight": "115"
+    },
+    "imageSheet": {
+        "name": "GPR115",
+        "printing": {
+            "name": "1+1"
+        },
+        "weight": "115"
+    },
+    "interior": {
+        "bulk": {
+            "customValue": 1.8,
+            "name": "Other"
+        },
+        "colors": "",
+        "name": "ECR70_18",
+        "printing": {
+            "name": "1+1"
+        },
+        "trimmedFormat": {
+            "height": 213,
+            "width": 134
+        },
+        "weight": {
+            "name": "70"
+        }
+    },
+    "misc": {
+        "comment": "Etulehtyi 89 teräs! Lassen testi"
+    },
+    "printNumber": 5,
+    "created": "2021-02-04T19:08:55+00:00",
+    "modified": "2026-12-01T08:23:54.7187439+00:00"
+}

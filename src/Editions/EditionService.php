@@ -2,6 +2,7 @@
 
 namespace Wernersoderstrom\MockingbirdApiClient\Editions;
 
+use Illuminate\Http\Client\RequestException;
 use Illuminate\Support\Arr;
 use League\ISO3166\ISO3166;
 use OutOfBoundsException;
@@ -82,6 +83,31 @@ class EditionService
         return EditionData::from([
             ...$edition,
             'work' => $this->client->get('v1/Work/'.Arr::integer($edition, 'workIdLegacy')),
+            'print' => $this->currentPrint($edition['ean'] ?? null),
         ]);
+    }
+
+    /**
+     * The current print of the edition, `null` when the edition has no GTIN or no prints.
+     *
+     * @return array<string, mixed>|null
+     */
+    protected function currentPrint(mixed $gtin): ?array
+    {
+        if (! is_string($gtin) && ! is_int($gtin)) {
+            return null;
+        }
+
+        try {
+            // Without a print number the API returns the current print. Switch to the latest
+            // print number once the edition payload includes it.
+            return $this->client->get("v2/EditionByIsbn/{$gtin}/Print");
+        } catch (RequestException $exception) {
+            if ($exception->response->notFound()) {
+                return null;
+            }
+
+            throw $exception;
+        }
     }
 }
