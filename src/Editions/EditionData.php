@@ -49,6 +49,7 @@ class EditionData extends Data
     /**
      * @param  string  $id  Mockingbird product ID
      * @param  int|null  $gtin  EAN-13 / ISBN-13
+     * @param  string|null  $publishingHouseId  Mockingbird publishing house, e.g. `wsoy`
      * @param  DataCollection<int, ContributorData>  $contributors
      * @param  DataCollection<int, AwardData>  $awards
      * @param  array<int, string>  $keywords
@@ -95,6 +96,10 @@ class EditionData extends Data
 
         #[MapInputName('ean')]
         public ?int $gtin,
+
+        // Must come before $publishingHouse, which replaces the publishingHouse input with its name
+        #[MapInputName('publishingHouse.id')]
+        public ?string $publishingHouseId,
 
         #[MapInputName('publishingHouse.name')]
         public string $publishingHouse,

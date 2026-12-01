@@ -57,3 +57,7 @@ it('removes links without a url', function () {
     expect($edition->links)->toHaveCount(1)
         ->and($edition->links->first()->name)->toBe('Reading sample');
 });
+
+it('maps the publishing house id', function () {
+    expect(editionFromFixture()->publishingHouseId)->toBe('wsoy');
+});

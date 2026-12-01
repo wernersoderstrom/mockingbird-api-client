@@ -83,6 +83,7 @@ it('can fetch edition data correctly', function () {
     expect($edition->textAndDataMiningProhibited)->toBeFalse();
     expect($edition->publishingDate->format('Y-m-d'))->toBe('2013-08-15');
     expect($edition->publishingHouse)->toBe('WSOY');
+    expect($edition->publishingHouseId)->toBe('wsoy');
 
     expect($edition->season->period)->toBe('Autumn');
     expect($edition->season->year)->toBeInt()->toBe(2013);
