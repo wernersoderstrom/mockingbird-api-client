@@ -2,6 +2,27 @@
 
 All notable changes to `mockingbird-api-client` will be documented in this file.
 
+## v0.5.0 - 2026-12-02
+
+### Changed
+
+- The default `oauth_url` is now `https://auth.mockingbird.nu/core/token` and the default `scope` is `opus mockingbird`. The old token path returns 404, and tokens with only the `opus` scope are rejected by the API. Set `MOCKINGBIRD_OAUTH_URL` / `MOCKINGBIRD_SCOPE` if you rely on other values.
+- `EditionService::get()` and `getByGtin()` make an extra request to `v2/EditionByIsbn/{gtin}/Print` to fill `EditionData::$print`.
+- Contributors are sorted by their Mockingbird sort order.
+- Links without a URL are removed from `EditionData::$links` instead of failing the whole edition.
+
+### Added
+
+- `EditionService::findByGtin()` returns `null` for unknown GTINs instead of throwing.
+- `EditionService::all()` lists all editions, including cancelled ones, as a lazy collection of `EditionSummaryData`, fetched a page at a time.
+- `ContactService::get($legacyId)` returns `ContactData` for a contributor's `contactIdLegacy`.
+- `EditionData::$publishingHouseId`, e.g. `wsoy`.
+- `EditionData`: library code, estimated pages, duration, characters, rights period, active web period, marketing series, pocket book price group, links, web keywords and battery data.
+- `EditionData::$print` with print data: interior, covers, endpapers, image sheet, bookbinding and ebook version/audio. The internal title uses "eä-kirja" for ebooks with an audio file.
+- `EditionData::$targetGroups` and `$firstPublishedYear` from the work.
+- `ContributorData::$prioLevel` and `$sortOrder`.
+- `TextData::$typeId`, e.g. `1` for Copy 1 and `19` for Headline.
+
 ## v0.4.0 - 2026-10-28
 
 ### Breaking changes
