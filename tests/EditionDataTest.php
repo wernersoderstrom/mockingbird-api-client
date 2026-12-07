@@ -58,6 +58,23 @@ it('removes links without a url', function () {
         ->and($edition->links->first()->name)->toBe('Reading sample');
 });
 
+it('maps the first published year of the work', function (mixed $firstPublishedYear, ?int $expected) {
+    $work = json_decode((string) file_get_contents(__DIR__.'/Fixtures/work.json'), true);
+
+    $edition = editionFromFixture([
+        'work' => [...$work, 'firstPublishedYear' => $firstPublishedYear],
+    ]);
+
+    expect($edition->firstPublishedYear)->toBe($expected);
+})->with([
+    'integer' => [1942, 1942],
+    'numeric string' => ['1942', 1942],
+    'null' => [null, null],
+    'empty string' => ['', null],
+    'blank string' => ['  ', null],
+    'non-numeric string' => ['n.d.', null],
+]);
+
 it('maps the publishing house id', function () {
     expect(editionFromFixture()->publishingHouseId)->toBe('wsoy');
 });
