@@ -1,19 +1,5 @@
 <?php
 
-use Wernersoderstrom\MockingbirdApiClient\Editions\EditionData;
-
-function editionFromFixture(array $overrides = []): EditionData
-{
-    $fixtures = __DIR__.'/Fixtures';
-
-    return EditionData::from([
-        ...json_decode((string) file_get_contents("{$fixtures}/edition.json"), true),
-        'work' => json_decode((string) file_get_contents("{$fixtures}/work.json"), true),
-        'print' => json_decode((string) file_get_contents("{$fixtures}/print.json"), true),
-        ...$overrides,
-    ]);
-}
-
 it('maps the active web period', function () {
     // Not yet returned by the external API, shape taken from the internal work API
     $edition = editionFromFixture([
