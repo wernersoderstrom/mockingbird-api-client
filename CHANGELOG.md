@@ -2,6 +2,13 @@
 
 All notable changes to `mockingbird-api-client` will be documented in this file.
 
+## v0.5.1 - 2026-12-07
+
+### Fixed
+
+- A blank `firstPublishedYear` on the work no longer fails the whole edition with a `TypeError`. `EditionData::$firstPublishedYear` is `null` for blank or non-numeric years.
+- `BookbindingData::$spineWidth` is now `?float` instead of `?int`, so widths like `12.88` are no longer truncated to `12`. Whole-number widths now come back as floats, e.g. `21.0`.
+
 ## v0.5.0 - 2026-12-02
 
 ### Changed
