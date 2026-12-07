@@ -75,6 +75,16 @@ it('maps the first published year of the work', function (mixed $firstPublishedY
     'non-numeric string' => ['n.d.', null],
 ]);
 
+it('keeps the decimals of the spine width', function () {
+    $print = json_decode((string) file_get_contents(__DIR__.'/Fixtures/print.json'), true);
+
+    $edition = editionFromFixture([
+        'print' => [...$print, 'bookbinding' => ['spineWidth' => 12.88]],
+    ]);
+
+    expect($edition->print->bookbinding->spineWidth)->toBe(12.88);
+});
+
 it('maps the publishing house id', function () {
     expect(editionFromFixture()->publishingHouseId)->toBe('wsoy');
 });

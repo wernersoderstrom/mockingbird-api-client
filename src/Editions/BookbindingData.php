@@ -12,7 +12,7 @@ class BookbindingData extends Data
      * @param  string|null  $boardThickness  In millimetres, e.g. `2.0`
      * @param  string|null  $ribbonMarker  Ribbon bookmark
      * @param  string|null  $spineType  E.g. `Rounded`
-     * @param  int|null  $spineWidth  In millimetres
+     * @param  float|null  $spineWidth  In millimetres, e.g. `12.88`
      */
     public function __construct(
         #[MapInputName('binding.name')]
@@ -28,7 +28,7 @@ class BookbindingData extends Data
         #[MapInputName('spineType.name')]
         public ?string $spineType = null,
 
-        public ?int $spineWidth = null,
+        public ?float $spineWidth = null,
 
         public ?string $comment = null,
     ) {}

@@ -206,7 +206,7 @@ it('can fetch print technical data correctly', function () {
         ->and($print->bookbinding->headband)->toBe('black')
         ->and($print->bookbinding->ribbonMarker)->toBeNull()
         ->and($print->bookbinding->spineType)->toBe('Rounded')
-        ->and($print->bookbinding->spineWidth)->toBe(21)
+        ->and($print->bookbinding->spineWidth)->toBe(21.0)
         ->and($print->bookbinding->comment)->toBe('Kannen mittapiirros Saara S/Sanna U  5.11.18');
 })->group('integration');
 
