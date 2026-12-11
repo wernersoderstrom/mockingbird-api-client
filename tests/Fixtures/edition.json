@@ -215,6 +215,9 @@
         "name": "WSOY"
     },
     "regulatoryInfo": [],
+    "salesStatus": {
+        "name": "Passive"
+    },
     "salesYear": 0,
     "season": {
         "period": "Autumn",

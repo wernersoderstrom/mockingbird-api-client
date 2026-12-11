@@ -37,6 +37,7 @@ it('can fetch edition data correctly', function () {
     expect($edition->legacyId)->toBeInt()->toBe(244940);
     expect($edition->legacyWorkId)->toBeInt()->toBe(244939);
     expect($edition->title)->toBe('Murtuneet mielet');
+    expect($edition->salesStatus)->toBe('Passive');
     expect($edition->gtin)->toBeInt()->toBe(9789510374665);
     expect($edition->bindingCode->id)->toBe('BB');
     expect($edition->bindingCode->name)->toBe('Hardback');

@@ -103,3 +103,11 @@ it('maps the battery info', function () {
     expect($edition->battery->info)->toBe('Batteries supplied')
         ->and($edition->battery->infoOnixCodelistValue)->toBe('03');
 });
+
+it('maps the sales status', function () {
+    expect(editionFromFixture()->salesStatus)->toBe('Passive');
+});
+
+it('maps a missing sales status to null', function () {
+    expect(editionFromFixture(['salesStatus' => null])->salesStatus)->toBeNull();
+});

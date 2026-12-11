@@ -77,6 +77,7 @@ class EditionData extends Data
      * @param  BatteryData|null  $battery  `null` when the product has no batteries
      * @param  string|null  $marketingSerie  `null` when empty in Mockingbird
      * @param  string|null  $pocketBookPriceGroup  Price group of pocket books, e.g. `G`
+     * @param  string|null  $salesStatus  E.g. `Passive`
      * @param  string|null  $internalTitle  Title shortened so that it and the format suffix (e.g. `kirja`, `e-kirja`) fit in 50 characters
      */
     public function __construct(
@@ -213,6 +214,9 @@ class EditionData extends Data
 
         #[MapInputName('dispositionCode.name')]
         public string $dispositionCode,
+
+        #[MapInputName('salesStatus.name')]
+        public ?string $salesStatus,
 
         #[WithCast(NonEmptyLinksCast::class)]
         #[DataCollectionOf(LinkData::class)]
