@@ -27,6 +27,7 @@ use Wernersoderstrom\MockingbirdApiClient\Editions\BookbindingData;
 use Wernersoderstrom\MockingbirdApiClient\Editions\ContributorData;
 use Wernersoderstrom\MockingbirdApiClient\Editions\ContributorRoleData;
 use Wernersoderstrom\MockingbirdApiClient\Editions\CostCenterData;
+use Wernersoderstrom\MockingbirdApiClient\Editions\CountryData;
 use Wernersoderstrom\MockingbirdApiClient\Editions\CoverData;
 use Wernersoderstrom\MockingbirdApiClient\Editions\EditionData;
 use Wernersoderstrom\MockingbirdApiClient\Editions\EditionSummaryData;
@@ -71,6 +72,7 @@ $examples = [
     SeasonData::class => $edition->season,
     PriceData::class => $edition->prices->toCollection()->first(),
     LanguageData::class => $edition->languages->toCollection()->first(),
+    CountryData::class => new CountryData(iso3166CountryCode: 'FI', name: 'Finland'),
     MainGroupData::class => $edition->mainGroup,
     SubGroupData::class => $edition->subGroup,
     AwardData::class => $edition->awards->toCollection()->first(),

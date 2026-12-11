@@ -133,3 +133,26 @@ it('maps the bibliographic characters', function (?string $characters, ?string $
     'empty' => ['', null],
     'null' => [null, null],
 ]);
+
+it('maps the included and excluded countries', function () {
+    $edition = editionFromFixture([
+        'countries' => [
+            'included' => [['code' => 'FI', 'name' => 'Finland'], ['code' => 'SE', 'name' => 'Sweden']],
+            'excluded' => [['code' => 'NO', 'name' => 'Norway']],
+        ],
+    ]);
+
+    expect($edition->countriesIncluded->toCollection()->pluck('iso3166CountryCode')->all())->toBe(['FI', 'SE'])
+        ->and($edition->countriesExcluded->first()->name)->toBe('Norway');
+});
+
+it('maps missing countries to empty collections', function (array $overrides) {
+    $edition = editionFromFixture($overrides);
+
+    expect($edition->countriesIncluded)->toHaveCount(0)
+        ->and($edition->countriesExcluded)->toHaveCount(0);
+})->with([
+    'no countries' => [[]],
+    'null' => [['countries' => null]],
+    'only included' => [['countries' => ['excluded' => []]]],
+]);

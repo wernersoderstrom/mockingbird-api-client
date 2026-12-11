@@ -605,3 +605,13 @@ it('can fetch bibliographic characters correctly', function () {
     expect($editionService->getByGtin(9789523626089)->bibliographicCharacters)->toBe('Jali Wahlsten');
     expect($editionService->get('1ca73850-96c2-4ac3-8b98-44d35c9378d1')->bibliographicCharacters)->toBeNull();
 })->group('integration');
+
+it('can fetch countries correctly', function () {
+    $editionService = app(EditionService::class);
+
+    $edition = $editionService->getByGtin(9789520496364);
+    expect($edition->countriesIncluded->toArray())->toBe([['iso3166CountryCode' => 'FI', 'name' => 'Finland']])
+        ->and($edition->countriesExcluded)->toHaveCount(0);
+
+    expect($editionService->get('1ca73850-96c2-4ac3-8b98-44d35c9378d1')->countriesIncluded)->toHaveCount(0);
+})->group('integration');

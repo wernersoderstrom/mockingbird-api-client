@@ -62,6 +62,8 @@ class EditionData extends Data
      * @param  float|null  $width  `null` when 0 in Mockingbird
      * @param  DataCollection<int, LanguageData>  $languages
      * @param  DataCollection<int, LanguageData>  $originalLanguages
+     * @param  DataCollection<int, CountryData>  $countriesIncluded  Countries where the edition may be sold, empty when not set
+     * @param  DataCollection<int, CountryData>  $countriesExcluded  Countries where the edition may not be sold, empty when not set
      * @param  int|null  $pages  `null` when 0 in Mockingbird
      * @param  int|null  $estimatedPages  `null` when 0 in Mockingbird
      * @param  int|null  $durationInSeconds  Length of audio products. `null` when 0 in Mockingbird
@@ -163,6 +165,14 @@ class EditionData extends Data
 
         #[DataCollectionOf(LanguageData::class)]
         public DataCollection $originalLanguages,
+
+        #[MapInputName('countries.included')]
+        #[DataCollectionOf(CountryData::class)]
+        public DataCollection $countriesIncluded,
+
+        #[MapInputName('countries.excluded')]
+        #[DataCollectionOf(CountryData::class)]
+        public DataCollection $countriesExcluded,
 
         #[MapInputName('pages')]
         public ?int $pages,
@@ -267,6 +277,24 @@ class EditionData extends Data
         $targetGroups = $this->work->targetGroups;
         $this->targetGroups = $targetGroups;
         $this->firstPublishedYear = $this->work->firstPublishedYear;
+    }
+
+    /**
+     * Mockingbird leaves `countries` out when no countries are set.
+     *
+     * @param  array<array-key, mixed>  $properties
+     * @return array<array-key, mixed>
+     */
+    public static function prepareForPipeline(array $properties): array
+    {
+        $countries = is_array($properties['countries'] ?? null) ? $properties['countries'] : [];
+
+        $properties['countries'] = [
+            'included' => $countries['included'] ?? [],
+            'excluded' => $countries['excluded'] ?? [],
+        ];
+
+        return $properties;
     }
 
     private function resolveInternalTitle(): string
