@@ -153,8 +153,7 @@ class EditionService
         }
 
         try {
-            // Without a print number the API returns the current print. Switch to the latest
-            // print number once the edition payload includes it.
+            // Without a print number the API returns the active print
             return $this->client->get("v2/EditionByIsbn/{$gtin}/Print");
         } catch (RequestException $exception) {
             if ($exception->response->notFound()) {
