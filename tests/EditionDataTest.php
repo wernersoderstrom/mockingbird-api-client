@@ -156,3 +156,8 @@ it('maps missing countries to empty collections', function (array $overrides) {
     'null' => [['countries' => null]],
     'only included' => [['countries' => ['excluded' => []]]],
 ]);
+
+it('maps the effort type', function () {
+    expect(editionFromFixture(['effortType' => ['name' => 'Star']])->effortType)->toBe('Star')
+        ->and(editionFromFixture()->effortType)->toBeNull();
+});

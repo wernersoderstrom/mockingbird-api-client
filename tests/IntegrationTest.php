@@ -615,3 +615,11 @@ it('can fetch countries correctly', function () {
 
     expect($editionService->get('1ca73850-96c2-4ac3-8b98-44d35c9378d1')->countriesIncluded)->toHaveCount(0);
 })->group('integration');
+
+it('can fetch the effort type correctly', function () {
+    $editionService = app(EditionService::class);
+
+    expect($editionService->getByGtin(9789510436134)->effortType)->toBe('Star');
+    expect($editionService->getByGtin(9789510430248)->effortType)->toBe('Basic');
+    expect($editionService->get('1ca73850-96c2-4ac3-8b98-44d35c9378d1')->effortType)->toBeNull();
+})->group('integration');
