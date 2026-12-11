@@ -38,6 +38,8 @@ it('can fetch edition data correctly', function () {
     expect($edition->legacyWorkId)->toBeInt()->toBe(244939);
     expect($edition->title)->toBe('Murtuneet mielet');
     expect($edition->salesStatus)->toBe('Passive');
+    expect($edition->activeWebPeriodStart->format('Y-m-d'))->toBe('2014-08-29');
+    expect($edition->activeWebPeriodEnd)->toBeNull();
     expect($edition->gtin)->toBeInt()->toBe(9789510374665);
     expect($edition->bindingCode->id)->toBe('BB');
     expect($edition->bindingCode->name)->toBe('Hardback');
@@ -243,6 +245,9 @@ it('can fetch battery correctly', function () {
         ->and($edition->battery->chemistryOnixCodelistValue)->toBe('26')
         ->and($edition->battery->info)->toBe('Batteries supplied')
         ->and($edition->battery->infoOnixCodelistValue)->toBe('03');
+
+    // Empty active web period
+    expect($edition->activeWebPeriodStart)->toBeNull();
 
     // Product without batteries
     $edition = $editionService->get('1ca73850-96c2-4ac3-8b98-44d35c9378d1');

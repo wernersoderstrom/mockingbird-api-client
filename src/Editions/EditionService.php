@@ -138,6 +138,8 @@ class EditionService
             ...$edition,
             'work' => $this->client->get('v1/Work/'.Arr::integer($edition, 'workIdLegacy')),
             'print' => $this->currentPrint($edition['ean'] ?? null),
+            // The External API returns the active web period only from the agency rights
+            'agencyRights' => $this->client->get('v1/Edition/'.Arr::string($edition, 'productId').'/AgencyRights'),
         ]);
     }
 

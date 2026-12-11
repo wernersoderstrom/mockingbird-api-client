@@ -1,11 +1,10 @@
 <?php
 
-it('maps the active web period', function () {
-    // Not yet returned by the external API, shape taken from the internal work API
+it('maps the active web period from the agency rights', function () {
     $edition = editionFromFixture([
-        'activeWebPeriod' => [
-            'startDate' => '2014-08-15T00:00:00',
-            'endDate' => '2030-12-31T00:00:00',
+        'agencyRights' => [
+            'activeWebPeriod' => ['start' => '2014-08-15T00:00:00', 'end' => '2030-12-31T00:00:00'],
+            'showOnSite' => false,
         ],
     ]);
 
@@ -13,17 +12,22 @@ it('maps the active web period', function () {
     expect($edition->activeWebPeriodEnd->format('Y-m-d'))->toBe('2030-12-31');
 });
 
-it('maps a missing active web period to null', function () {
+it('maps an open-ended active web period', function () {
     $edition = editionFromFixture();
+
+    expect($edition->activeWebPeriodStart->format('Y-m-d'))->toBe('2014-08-29');
+    expect($edition->activeWebPeriodEnd)->toBeNull();
+});
+
+it('maps an empty or missing active web period to null', function (array $overrides) {
+    $edition = editionFromFixture($overrides);
 
     expect($edition->activeWebPeriodStart)->toBeNull();
     expect($edition->activeWebPeriodEnd)->toBeNull();
-
-    $edition = editionFromFixture(['activeWebPeriod' => ['startDate' => '2014-08-15T00:00:00']]);
-
-    expect($edition->activeWebPeriodStart->format('Y-m-d'))->toBe('2014-08-15');
-    expect($edition->activeWebPeriodEnd)->toBeNull();
-});
+})->with([
+    'empty period' => [['agencyRights' => ['activeWebPeriod' => [], 'showOnSite' => false]]],
+    'no agency rights' => [['agencyRights' => null]],
+]);
 
 it('maps the text type of non-empty texts', function () {
     $edition = editionFromFixture();

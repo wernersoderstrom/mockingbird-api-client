@@ -67,8 +67,8 @@ class EditionData extends Data
      * @param  int|null  $characters  Length of e-books in characters. `null` when 0 in Mockingbird
      * @param  DataCollection<int, LinkData>  $links  E.g. reading samples, links without a URL removed
      * @param  Carbon|null  $rightsPeriodStart  Start of the publishing rights period
-     * @param  Carbon|null  $activeWebPeriodStart  Start of the period the product is shown in web shops
-     * @param  Carbon|null  $activeWebPeriodEnd  End of the period the product is shown in web shops, `null` when open-ended
+     * @param  Carbon|null  $activeWebPeriodStart  Start of the period the product is shown in web shops, from `v1/Edition/{id}/AgencyRights`
+     * @param  Carbon|null  $activeWebPeriodEnd  End of the period the product is shown in web shops, from `v1/Edition/{id}/AgencyRights`. `null` when open-ended
      * @param  Carbon|null  $rightsPeriodEnd  End of the publishing rights period, `null` when open-ended
      * @param  DataCollection<int, PriceData>  $prices
      * @param  float  $vatRate  VAT as a fraction, e.g. 0.135 for 13.5 %
@@ -190,11 +190,11 @@ class EditionData extends Data
         #[WithCast(DateTimeInterfaceCast::class, format: 'Y-m-d\TH:i:s')]
         public ?Carbon $rightsPeriodEnd,
 
-        #[MapInputName('activeWebPeriod.startDate')]
+        #[MapInputName('agencyRights.activeWebPeriod.start')]
         #[WithCast(DateTimeInterfaceCast::class, format: 'Y-m-d\TH:i:s')]
         public ?Carbon $activeWebPeriodStart,
 
-        #[MapInputName('activeWebPeriod.endDate')]
+        #[MapInputName('agencyRights.activeWebPeriod.end')]
         #[WithCast(DateTimeInterfaceCast::class, format: 'Y-m-d\TH:i:s')]
         public ?Carbon $activeWebPeriodEnd,
 

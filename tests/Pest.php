@@ -18,6 +18,7 @@ function editionFromFixture(array $overrides = []): EditionData
         ...json_decode((string) file_get_contents("{$fixtures}/edition.json"), true),
         'work' => json_decode((string) file_get_contents("{$fixtures}/work.json"), true),
         'print' => json_decode((string) file_get_contents("{$fixtures}/print.json"), true),
+        'agencyRights' => json_decode((string) file_get_contents("{$fixtures}/agency-rights.json"), true),
         ...$overrides,
     ]);
 }

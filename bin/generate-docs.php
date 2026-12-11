@@ -4,7 +4,7 @@
  * Generates the data object reference in README.md from the DTO classes.
  *
  * Descriptions come from docblocks, API field names from #[MapInputName] and
- * example values from tests/Fixtures/edition.json (and work.json, print.json) run through EditionData.
+ * example values from tests/Fixtures/edition.json (and work.json, print.json, agency-rights.json) run through EditionData.
  *
  * Usage: composer docs
  */
@@ -55,6 +55,7 @@ $edition = EditionData::from([
     ...json_decode((string) file_get_contents("{$fixtures}/edition.json"), true),
     'work' => json_decode((string) file_get_contents("{$fixtures}/work.json"), true),
     'print' => json_decode((string) file_get_contents("{$fixtures}/print.json"), true),
+    'agencyRights' => json_decode((string) file_get_contents("{$fixtures}/agency-rights.json"), true),
 ]);
 
 // The author is used as the example contributor, so staff names stay out of the docs
