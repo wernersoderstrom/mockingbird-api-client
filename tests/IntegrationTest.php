@@ -239,7 +239,9 @@ it('can fetch battery correctly', function () {
     expect($edition->battery)->toBeInstanceOf(BatteryData::class)
         ->and($edition->battery->description)->toBe('3 batteries included (AG10 x 3 button cell batteries (1.5V x 3 = 4.5V)')
         ->and($edition->battery->chemistry)->toBe('Zinc-Manganese dioxide')
-        ->and($edition->battery->chemistryOnixCodelistValue)->toBe('26');
+        ->and($edition->battery->chemistryOnixCodelistValue)->toBe('26')
+        ->and($edition->battery->info)->toBe('Batteries supplied')
+        ->and($edition->battery->infoOnixCodelistValue)->toBe('03');
 
     // Product without batteries
     $edition = $editionService->get('1ca73850-96c2-4ac3-8b98-44d35c9378d1');

@@ -90,3 +90,16 @@ it('maps the custom paper name of the endpapers', function () {
     expect($edition->print->endpapers->paperType)->toBe('Other')
         ->and($edition->print->endpapers->paperName)->toBe('MUNPC115_15');
 });
+
+it('maps the battery info', function () {
+    $edition = editionFromFixture([
+        'battery' => [
+            'description' => '3 batteries included',
+            'info' => ['name' => 'Batteries supplied', 'onixCode' => '03'],
+            'type' => ['name' => 'Zinc-Manganese dioxide', 'onixCode' => '26'],
+        ],
+    ]);
+
+    expect($edition->battery->info)->toBe('Batteries supplied')
+        ->and($edition->battery->infoOnixCodelistValue)->toBe('03');
+});
