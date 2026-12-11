@@ -74,6 +74,7 @@ class EditionData extends Data
      * @param  float  $vatRate  VAT as a fraction, e.g. 0.135 for 13.5 %
      * @param  DataCollection<int, TextData>  $texts  Marketing texts as HTML, empty texts removed
      * @param  PrintData|null  $print  Current print from `v2/EditionByIsbn/{gtin}/Print`. `null` when the edition has no prints
+     * @param  SeasonData|null  $backlistSeason  `null` when not set in Mockingbird
      * @param  BatteryData|null  $battery  `null` when the product has no batteries
      * @param  string|null  $marketingSerie  `null` when empty in Mockingbird
      * @param  string|null  $pocketBookPriceGroup  Price group of pocket books, e.g. `G`
@@ -123,6 +124,8 @@ class EditionData extends Data
         public ?CostCenterData $costCenter,
 
         public ?SeasonData $season,
+
+        public ?SeasonData $backlistSeason,
 
         #[MapInputName('governingCode.name')]
         public string $governingCode,

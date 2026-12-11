@@ -115,3 +115,13 @@ it('maps the sales status', function () {
 it('maps a missing sales status to null', function () {
     expect(editionFromFixture(['salesStatus' => null])->salesStatus)->toBeNull();
 });
+
+it('maps the backlist season', function () {
+    $edition = editionFromFixture(['backlistSeason' => ['period' => 'Autumn', 'year' => '2016']]);
+
+    expect($edition->backlistSeason->year)->toBe(2016)
+        ->and($edition->backlistSeason->period)->toBe('Autumn')
+        ->and($edition->backlistSeason->name)->toBe('2016/2');
+
+    expect(editionFromFixture()->backlistSeason)->toBeNull();
+});

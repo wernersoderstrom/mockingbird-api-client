@@ -591,3 +591,10 @@ it('can fetch a contributor contact', function () {
     expect($contact->legacyId)->toBe($author->contactIdLegacy)
         ->and($contact->isCompany())->toBeFalse();
 })->group('integration');
+
+it('can fetch the backlist season correctly', function () {
+    $editionService = app(EditionService::class);
+
+    expect($editionService->getByGtin(9789513173241)->backlistSeason->name)->toBe('2016/2');
+    expect($editionService->get('1ca73850-96c2-4ac3-8b98-44d35c9378d1')->backlistSeason)->toBeNull();
+})->group('integration');
