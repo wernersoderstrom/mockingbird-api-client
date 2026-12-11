@@ -161,3 +161,26 @@ it('maps the effort type', function () {
     expect(editionFromFixture(['effortType' => ['name' => 'Star']])->effortType)->toBe('Star')
         ->and(editionFromFixture()->effortType)->toBeNull();
 });
+
+it('maps the estimated measurements', function () {
+    $edition = editionFromFixture([
+        'measurementsEstimated' => ['width' => 144, 'height' => 221, 'depth' => 28, 'weight' => 0.478],
+    ]);
+
+    expect($edition->estimatedWidth)->toBe(144.0)
+        ->and($edition->estimatedHeight)->toBe(221.0)
+        ->and($edition->estimatedDepth)->toBe(28.0)
+        ->and($edition->estimatedWeight)->toBe(0.478);
+});
+
+it('maps zero or missing estimated measurements to null', function (array $overrides) {
+    $edition = editionFromFixture($overrides);
+
+    expect($edition->estimatedWidth)->toBeNull()
+        ->and($edition->estimatedHeight)->toBeNull()
+        ->and($edition->estimatedDepth)->toBeNull()
+        ->and($edition->estimatedWeight)->toBeNull();
+})->with([
+    'missing' => [[]],
+    'zero' => [['measurementsEstimated' => ['width' => 0, 'height' => 0, 'depth' => 0, 'weight' => 0]]],
+]);

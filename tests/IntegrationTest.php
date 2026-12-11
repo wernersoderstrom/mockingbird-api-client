@@ -623,3 +623,17 @@ it('can fetch the effort type correctly', function () {
     expect($editionService->getByGtin(9789510430248)->effortType)->toBe('Basic');
     expect($editionService->get('1ca73850-96c2-4ac3-8b98-44d35c9378d1')->effortType)->toBeNull();
 })->group('integration');
+
+it('can fetch estimated measurements correctly', function () {
+    $editionService = app(EditionService::class);
+
+    // Upcoming book: the real measurements are 0, the estimates are set but may still change
+    $edition = $editionService->getByGtin(9789528513711);
+    expect($edition->width)->toBeNull()
+        ->and($edition->estimatedWidth)->toBeGreaterThan(0)
+        ->and($edition->estimatedHeight)->toBeGreaterThan(0)
+        ->and($edition->estimatedDepth)->toBeGreaterThan(0)
+        ->and($edition->estimatedWeight)->toBeGreaterThan(0);
+
+    expect($editionService->get('1ca73850-96c2-4ac3-8b98-44d35c9378d1')->estimatedWidth)->toBeNull();
+})->group('integration');

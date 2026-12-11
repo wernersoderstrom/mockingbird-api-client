@@ -60,6 +60,10 @@ class EditionData extends Data
      * @param  float|null  $height  `null` when 0 in Mockingbird
      * @param  float|null  $weight  `null` when 0 in Mockingbird
      * @param  float|null  $width  `null` when 0 in Mockingbird
+     * @param  float|null  $estimatedDepth  Estimate before the real measurements are known. `null` when 0 or not set in Mockingbird
+     * @param  float|null  $estimatedHeight  Estimate before the real measurements are known. `null` when 0 or not set in Mockingbird
+     * @param  float|null  $estimatedWeight  Estimate before the real measurements are known. `null` when 0 or not set in Mockingbird
+     * @param  float|null  $estimatedWidth  Estimate before the real measurements are known. `null` when 0 or not set in Mockingbird
      * @param  DataCollection<int, LanguageData>  $languages
      * @param  DataCollection<int, LanguageData>  $originalLanguages
      * @param  DataCollection<int, CountryData>  $countriesIncluded  Countries where the edition may be sold, empty when not set
@@ -163,6 +167,18 @@ class EditionData extends Data
 
         #[MapInputName('measurements.width')]
         public ?float $width,
+
+        #[MapInputName('measurementsEstimated.depth')]
+        public ?float $estimatedDepth,
+
+        #[MapInputName('measurementsEstimated.height')]
+        public ?float $estimatedHeight,
+
+        #[MapInputName('measurementsEstimated.weight')]
+        public ?float $estimatedWeight,
+
+        #[MapInputName('measurementsEstimated.width')]
+        public ?float $estimatedWidth,
 
         #[DataCollectionOf(LanguageData::class)]
         public DataCollection $languages,
@@ -271,6 +287,10 @@ class EditionData extends Data
         $this->height = $this->height === 0.0 ? null : $this->height;
         $this->weight = $this->weight === 0.0 ? null : $this->weight;
         $this->width = $this->width === 0.0 ? null : $this->width;
+        $this->estimatedDepth = $this->estimatedDepth === 0.0 ? null : $this->estimatedDepth;
+        $this->estimatedHeight = $this->estimatedHeight === 0.0 ? null : $this->estimatedHeight;
+        $this->estimatedWeight = $this->estimatedWeight === 0.0 ? null : $this->estimatedWeight;
+        $this->estimatedWidth = $this->estimatedWidth === 0.0 ? null : $this->estimatedWidth;
 
         $this->imprint = $this->resolveImprint();
 
