@@ -2,6 +2,24 @@
 
 All notable changes to `mockingbird-api-client` will be documented in this file.
 
+## v0.6.0 - 2026-12-11
+
+### Changed
+
+- `EditionData::$activeWebPeriodStart` and `$activeWebPeriodEnd` now come from `v1/Edition/{id}/AgencyRights`. The External API does not return the period on the edition, so they were always `null` before. `EditionService::get()`, `getByGtin()` and `findByGtin()` make an extra request for it. If you build `EditionData::from()` yourself, pass the AgencyRights response as `agencyRights`.
+
+### Added
+
+- `EditionData::$salesStatus`, e.g. `Passive` or `New`.
+- `EditionData::$effortType`, e.g. `Basic` or `Star`.
+- `EditionData::$backlistSeason` as `SeasonData`, e.g. `2016/2`.
+- `EditionData::$bibliographicCharacters`.
+- `EditionData::$countriesIncluded` and `$countriesExcluded` as collections of the new `CountryData` (`iso3166CountryCode`, `name`). Empty when not set.
+- `EditionData::$estimatedDepth`, `$estimatedHeight`, `$estimatedWeight` and `$estimatedWidth` from `measurementsEstimated`, set for upcoming editions whose real measurements are still 0.
+- `EditionData::$firstSellingDay`.
+- `EndpapersData::$paperName`, the custom paper name when the paper type is `Other`, the same as `CoverData`.
+- `BatteryData::$info` and `$infoOnixCodelistValue`, e.g. `Batteries supplied` / `03`.
+
 ## v0.5.1 - 2026-12-07
 
 ### Fixed
