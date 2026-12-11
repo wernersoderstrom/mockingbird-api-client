@@ -184,3 +184,8 @@ it('maps zero or missing estimated measurements to null', function (array $overr
     'missing' => [[]],
     'zero' => [['measurementsEstimated' => ['width' => 0, 'height' => 0, 'depth' => 0, 'weight' => 0]]],
 ]);
+
+it('maps the first selling day', function () {
+    expect(editionFromFixture(['firstSellingDay' => '2016-04-15T00:00:00'])->firstSellingDay->format('Y-m-d'))->toBe('2016-04-15')
+        ->and(editionFromFixture()->firstSellingDay)->toBeNull();
+});

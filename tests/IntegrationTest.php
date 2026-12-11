@@ -637,3 +637,10 @@ it('can fetch estimated measurements correctly', function () {
 
     expect($editionService->get('1ca73850-96c2-4ac3-8b98-44d35c9378d1')->estimatedWidth)->toBeNull();
 })->group('integration');
+
+it('can fetch the first selling day correctly', function () {
+    $editionService = app(EditionService::class);
+
+    expect($editionService->getByGtin(9789513188801)->firstSellingDay->format('Y-m-d'))->toBe('2016-04-15');
+    expect($editionService->get('1ca73850-96c2-4ac3-8b98-44d35c9378d1')->firstSellingDay)->toBeNull();
+})->group('integration');

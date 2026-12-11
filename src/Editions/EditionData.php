@@ -73,6 +73,7 @@ class EditionData extends Data
      * @param  int|null  $durationInSeconds  Length of audio products. `null` when 0 in Mockingbird
      * @param  int|null  $characters  Length of e-books in characters. `null` when 0 in Mockingbird
      * @param  DataCollection<int, LinkData>  $links  E.g. reading samples, links without a URL removed
+     * @param  Carbon|null  $firstSellingDay  `null` when not set in Mockingbird
      * @param  Carbon|null  $rightsPeriodStart  Start of the publishing rights period
      * @param  Carbon|null  $activeWebPeriodStart  Start of the period the product is shown in web shops, from `v1/Edition/{id}/AgencyRights`
      * @param  Carbon|null  $activeWebPeriodEnd  End of the period the product is shown in web shops, from `v1/Edition/{id}/AgencyRights`. `null` when open-ended
@@ -217,6 +218,9 @@ class EditionData extends Data
 
         #[WithCast(DateTimeInterfaceCast::class, format: 'Y-m-d\TH:i:s')]
         public ?Carbon $publishingDate,
+
+        #[WithCast(DateTimeInterfaceCast::class, format: 'Y-m-d\TH:i:s')]
+        public ?Carbon $firstSellingDay,
 
         #[MapInputName('rightsPeriod.start')]
         #[WithCast(DateTimeInterfaceCast::class, format: 'Y-m-d\TH:i:s')]
