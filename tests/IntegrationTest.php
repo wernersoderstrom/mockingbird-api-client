@@ -598,3 +598,10 @@ it('can fetch the backlist season correctly', function () {
     expect($editionService->getByGtin(9789513173241)->backlistSeason->name)->toBe('2016/2');
     expect($editionService->get('1ca73850-96c2-4ac3-8b98-44d35c9378d1')->backlistSeason)->toBeNull();
 })->group('integration');
+
+it('can fetch bibliographic characters correctly', function () {
+    $editionService = app(EditionService::class);
+
+    expect($editionService->getByGtin(9789523626089)->bibliographicCharacters)->toBe('Jali Wahlsten');
+    expect($editionService->get('1ca73850-96c2-4ac3-8b98-44d35c9378d1')->bibliographicCharacters)->toBeNull();
+})->group('integration');

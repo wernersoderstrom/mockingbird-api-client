@@ -48,6 +48,7 @@ class EditionData extends Data
 
     /**
      * @param  string  $id  Mockingbird product ID
+     * @param  string|null  $bibliographicCharacters  Characters of the book as free text, e.g. `Jali Wahlsten`. `null` when empty in Mockingbird
      * @param  int|null  $gtin  EAN-13 / ISBN-13
      * @param  string|null  $publishingHouseId  Mockingbird publishing house, e.g. `wsoy`
      * @param  DataCollection<int, ContributorData>  $contributors
@@ -95,6 +96,8 @@ class EditionData extends Data
 
         public ?string $subtitle,
         public ?string $originalTitle,
+
+        public ?string $bibliographicCharacters,
 
         #[MapInputName('ean')]
         public ?int $gtin,
@@ -258,6 +261,7 @@ class EditionData extends Data
         $this->imprint = $this->resolveImprint();
 
         $this->marketingSerie = $this->marketingSerie === '' ? null : $this->marketingSerie;
+        $this->bibliographicCharacters = $this->bibliographicCharacters === '' ? null : $this->bibliographicCharacters;
 
         /** @var array<int, string> $targetGroups */
         $targetGroups = $this->work->targetGroups;

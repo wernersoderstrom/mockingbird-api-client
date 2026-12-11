@@ -125,3 +125,11 @@ it('maps the backlist season', function () {
 
     expect(editionFromFixture()->backlistSeason)->toBeNull();
 });
+
+it('maps the bibliographic characters', function (?string $characters, ?string $expected) {
+    expect(editionFromFixture(['bibliographicCharacters' => $characters])->bibliographicCharacters)->toBe($expected);
+})->with([
+    'set' => ['Jali Wahlsten', 'Jali Wahlsten'],
+    'empty' => ['', null],
+    'null' => [null, null],
+]);
