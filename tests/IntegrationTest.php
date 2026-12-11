@@ -198,7 +198,9 @@ it('can fetch print technical data correctly', function () {
 
     expect($print->endpapers->paperWeight)->toBe(115)
         ->and($print->endpapers->colors)->toBe('4+0')
-        ->and($print->endpapers->isSelfEnded)->toBeFalse();
+        ->and($print->endpapers->isSelfEnded)->toBeFalse()
+        ->and($print->endpapers->paperType)->toBe('Other')
+        ->and($print->endpapers->paperName)->toBe('MUNPC115_15');
 
     expect($print->imageSheet)->toBeNull();
 

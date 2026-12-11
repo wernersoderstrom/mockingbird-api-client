@@ -74,3 +74,19 @@ it('keeps the decimals of the spine width', function () {
 it('maps the publishing house id', function () {
     expect(editionFromFixture()->publishingHouseId)->toBe('wsoy');
 });
+
+it('maps the custom paper name of the endpapers', function () {
+    $print = json_decode((string) file_get_contents(__DIR__.'/Fixtures/print.json'), true);
+
+    $edition = editionFromFixture([
+        'print' => [...$print, 'endpapers' => [
+            'colors' => '4+0',
+            'isSelfEnded' => false,
+            'paper' => ['customName' => 'MUNPC115_15', 'name' => 'Other'],
+            'weight' => '115',
+        ]],
+    ]);
+
+    expect($edition->print->endpapers->paperType)->toBe('Other')
+        ->and($edition->print->endpapers->paperName)->toBe('MUNPC115_15');
+});
