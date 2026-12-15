@@ -5,6 +5,7 @@
  *
  * Descriptions come from docblocks, API field names from #[MapInputName] and
  * example values from tests/Fixtures/edition.json (and work.json, print.json) run through EditionData.
+ * Distribution rules come from distribution-rules.json.
  *
  * Usage: composer docs
  */
@@ -29,6 +30,7 @@ use Wernersoderstrom\MockingbirdApiClient\Editions\ContributorRoleData;
 use Wernersoderstrom\MockingbirdApiClient\Editions\CostCenterData;
 use Wernersoderstrom\MockingbirdApiClient\Editions\CountryData;
 use Wernersoderstrom\MockingbirdApiClient\Editions\CoverData;
+use Wernersoderstrom\MockingbirdApiClient\Editions\DistributionRuleData;
 use Wernersoderstrom\MockingbirdApiClient\Editions\EditionData;
 use Wernersoderstrom\MockingbirdApiClient\Editions\EditionSummaryData;
 use Wernersoderstrom\MockingbirdApiClient\Editions\EndpapersData;
@@ -40,6 +42,8 @@ use Wernersoderstrom\MockingbirdApiClient\Editions\LinkData;
 use Wernersoderstrom\MockingbirdApiClient\Editions\MainGroupData;
 use Wernersoderstrom\MockingbirdApiClient\Editions\PriceData;
 use Wernersoderstrom\MockingbirdApiClient\Editions\PrintData;
+use Wernersoderstrom\MockingbirdApiClient\Editions\SalesChannelData;
+use Wernersoderstrom\MockingbirdApiClient\Editions\SalesTypeData;
 use Wernersoderstrom\MockingbirdApiClient\Editions\SeasonData;
 use Wernersoderstrom\MockingbirdApiClient\Editions\StockBalanceData;
 use Wernersoderstrom\MockingbirdApiClient\Editions\SubGroupData;
@@ -57,6 +61,10 @@ $edition = EditionData::from([
     'work' => json_decode((string) file_get_contents("{$fixtures}/work.json"), true),
     'print' => json_decode((string) file_get_contents("{$fixtures}/print.json"), true),
 ]);
+
+$distributionRule = DistributionRuleData::from(
+    json_decode((string) file_get_contents("{$fixtures}/distribution-rules.json"), true)[0]
+);
 
 // The author is used as the example contributor, so staff names stay out of the docs
 $author = $edition->contributors->toCollection()->firstWhere('role.name', 'Author');
@@ -89,6 +97,9 @@ $examples = [
         chemistry: 'Zinc-Manganese dioxide',
         chemistryOnixCodelistValue: '26',
     ),
+    DistributionRuleData::class => $distributionRule,
+    SalesChannelData::class => $distributionRule->salesChannel,
+    SalesTypeData::class => $distributionRule->salesType,
     StockBalanceData::class => new StockBalanceData(gtin: (int) $edition->gtin, balance: 10),
     EditionSummaryData::class => new EditionSummaryData(
         id: $edition->id,

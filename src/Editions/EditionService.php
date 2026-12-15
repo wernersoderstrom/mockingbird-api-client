@@ -4,6 +4,7 @@ namespace Wernersoderstrom\MockingbirdApiClient\Editions;
 
 use Illuminate\Http\Client\RequestException;
 use Illuminate\Support\Arr;
+use Illuminate\Support\Collection;
 use Illuminate\Support\LazyCollection;
 use League\ISO3166\ISO3166;
 use OutOfBoundsException;
@@ -81,6 +82,22 @@ class EditionService
 
         return $exception->response->badRequest()
             && $exception->response->json('detail') === 'editionIdentifiers By Ean';
+    }
+
+    /**
+     * The distribution rules of the edition, one per sales channel and sales type.
+     *
+     * Empty when the edition has no rules, e.g. printed books. The API also returns an empty list for unknown ids.
+     *
+     * @param  string  $id  Mockingbird product ID, `EditionData::$id`
+     * @return Collection<int, DistributionRuleData>
+     */
+    public function distributionRules(string $id): Collection
+    {
+        /** @var list<array<string, mixed>> $rules */
+        $rules = $this->client->get("v1/Edition/{$id}/DistributionRules");
+
+        return collect($rules)->map(fn (array $rule) => DistributionRuleData::from($rule));
     }
 
     public function countryOfManufacture(EditionData $edition): ?string

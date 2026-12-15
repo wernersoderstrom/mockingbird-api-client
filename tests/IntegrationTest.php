@@ -9,6 +9,7 @@ use Wernersoderstrom\MockingbirdApiClient\Editions\AwardData;
 use Wernersoderstrom\MockingbirdApiClient\Editions\BatteryData;
 use Wernersoderstrom\MockingbirdApiClient\Editions\ContributorData;
 use Wernersoderstrom\MockingbirdApiClient\Editions\ContributorRoleData;
+use Wernersoderstrom\MockingbirdApiClient\Editions\DistributionRuleData;
 use Wernersoderstrom\MockingbirdApiClient\Editions\EditionService;
 use Wernersoderstrom\MockingbirdApiClient\Editions\LanguageData;
 use Wernersoderstrom\MockingbirdApiClient\Editions\LinkData;
@@ -643,4 +644,20 @@ it('can fetch the first selling day correctly', function () {
 
     expect($editionService->getByGtin(9789513188801)->firstSellingDay->format('Y-m-d'))->toBe('2016-04-15');
     expect($editionService->get('1ca73850-96c2-4ac3-8b98-44d35c9378d1')->firstSellingDay)->toBeNull();
+})->group('integration');
+
+it('can fetch distribution rules correctly', function () {
+    $editionService = app(EditionService::class);
+
+    // Ebook
+    $rules = $editionService->distributionRules('30ecfcf4-c7d3-4dbe-841f-400f9fde1225');
+    $bookBeat = $rules->firstWhere('salesChannel.name', 'BookBeat');
+
+    expect($bookBeat)->toBeInstanceOf(DistributionRuleData::class)
+        ->and($bookBeat->salesChannel->onixSalesOutletId)->toBe('BOO')
+        ->and($bookBeat->salesType->name)->toBe('Subscription')
+        ->and($bookBeat->hasRights)->toBeTrue();
+
+    // Printed book
+    expect($editionService->distributionRules('1ca73850-96c2-4ac3-8b98-44d35c9378d1'))->toBeEmpty();
 })->group('integration');

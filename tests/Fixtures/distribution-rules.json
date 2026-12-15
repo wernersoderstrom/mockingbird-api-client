@@ -1,0 +1,27 @@
+[
+    {
+        "hasDistribution": true,
+        "hasRights": true,
+        "isBlocked": false,
+        "salesChannel": {
+            "name": "BookBeat",
+            "onixSalesOutletId": "BOO"
+        },
+        "salesType": {
+            "id": "3",
+            "name": "Subscription"
+        }
+    },
+    {
+        "hasDistribution": false,
+        "hasRights": true,
+        "isBlocked": false,
+        "salesChannel": {
+            "name": "Spotify Free"
+        },
+        "salesType": {
+            "id": "1",
+            "name": "Unit sales"
+        }
+    }
+]
