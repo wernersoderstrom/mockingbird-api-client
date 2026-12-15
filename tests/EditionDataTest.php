@@ -92,6 +92,28 @@ it('maps the custom paper name of the endpapers', function () {
         ->and($edition->print->endpapers->paperName)->toBe('MUNPC115_15');
 });
 
+it('maps the paper weight of the print parts', function (mixed $weight, ?int $expected) {
+    $print = json_decode((string) file_get_contents(__DIR__.'/Fixtures/print.json'), true);
+
+    $edition = editionFromFixture([
+        'print' => [
+            ...$print,
+            'covers' => ['dustJacket' => ['paperWeight' => $weight]],
+            'endpapers' => ['weight' => $weight],
+            'imageSheet' => ['weight' => $weight],
+        ],
+    ]);
+
+    expect($edition->print->dustJacket->paperWeight)->toBe($expected)
+        ->and($edition->print->endpapers->paperWeight)->toBe($expected)
+        ->and($edition->print->imageSheet->paperWeight)->toBe($expected);
+})->with([
+    'numeric string' => ['115', 115],
+    'zero' => ['0', null],
+    'empty string' => ['', null],
+    'material code' => ['Geltex-LS-111', null],
+]);
+
 it('maps the battery info', function () {
     $edition = editionFromFixture([
         'battery' => [
