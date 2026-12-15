@@ -2,6 +2,12 @@
 
 All notable changes to `mockingbird-api-client` will be documented in this file.
 
+## v0.7.1 - 2026-12-15
+
+### Fixed
+
+- A non-numeric paper weight, such as the material code `Geltex-LS-111`, no longer fails the whole edition with a `TypeError`. `$paperWeight` on `CoverData`, `EndpapersData` and `ImageSheetData` is `null` when the weight is not a whole number.
+
 ## v0.7.0 - 2026-12-15
 
 ### Changed
