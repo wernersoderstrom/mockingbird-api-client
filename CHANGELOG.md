@@ -2,6 +2,12 @@
 
 All notable changes to `mockingbird-api-client` will be documented in this file.
 
+## Unreleased
+
+### Changed
+
+- `EditionData::$activeWebPeriodStart` and `$activeWebPeriodEnd` now come from `activeWebPeriod` on the edition, which the External API now returns. `EditionService::get()`, `getByGtin()` and `findByGtin()` no longer make the extra request to `v1/Edition/{id}/AgencyRights`. If you build `EditionData::from()` yourself, `agencyRights` is no longer used.
+
 ## v0.6.0 - 2026-12-11
 
 ### Changed
