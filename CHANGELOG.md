@@ -2,16 +2,6 @@
 
 All notable changes to `mockingbird-api-client` will be documented in this file.
 
-## Unreleased
-
-### Changed
-
-- `EditionData::$activeWebPeriodStart` and `$activeWebPeriodEnd` now come from `activeWebPeriod` on the edition, which the External API now returns. `EditionService::get()`, `getByGtin()` and `findByGtin()` no longer make the extra request to `v1/Edition/{id}/AgencyRights`. If you build `EditionData::from()` yourself, `agencyRights` is no longer used.
-
-### Added
-
-- `EditionService::distributionRules($id)` returns the distribution rules of an edition from `v1/Edition/{id}/DistributionRules` as a collection of the new `DistributionRuleData`, with `SalesChannelData` and `SalesTypeData`. Empty when the edition has no rules.
-
 ## v0.6.0 - 2026-12-11
 
 ### Changed
